@@ -181,19 +181,18 @@ Order status buttons:
 
 The customer is notified when an admin changes the status.
 
-## 8. GitHub deployment
+## 8. Temporary GitHub Actions run
 
-This bot works with any Python host that supports long-running processes and environment variables.
+The repository includes a manually triggered workflow at **Actions → Run Telegram bot (temporary) → Run workflow**. Before starting it, add these repository secrets under **Settings → Secrets and variables → Actions → New repository secret**:
 
-For a VPS:
+- `BOT_TOKEN`: the token from BotFather
+- `ADMIN_IDS`: one or more numeric Telegram user IDs, comma-separated
 
-```bash
-python bot.py
-```
+You can optionally add a repository variable named `CURRENCY`; it defaults to `৳`.
 
-For production, use a process manager such as systemd, Docker, or another supported service.
+The workflow runs the bot using Telegram long polling for up to six hours. Starting another run cancels the previous one, and you can stop it from the Actions page. This is intended for temporary testing, not reliable production hosting: the runner shuts down after the run, and the SQLite database and any catalog changes made during the run are discarded. GitHub Actions usage limits and billing apply.
 
-Do not use GitHub Pages to run the bot; GitHub Pages is for static websites.
+For continuous production use, deploy from this GitHub repository to a host that supports persistent, long-running Python processes and durable storage. GitHub Pages cannot run the bot.
 
 ## 9. Security
 
